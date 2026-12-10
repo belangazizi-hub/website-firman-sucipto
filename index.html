@@ -137,10 +137,23 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 .disclaimer b{color:inherit}
 .tryout-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
 .tryout-start{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.exam-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;position:sticky;top:86px;z-index:20}
+.exam-head{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
 .timer{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--sea)}
 .timer.low{color:#c0392b}
 .exam-grid{display:grid;grid-template-columns:1fr 300px;gap:18px;margin-top:18px;align-items:start}
+/* MODE UJIAN LAYAR PENUH — header website disembunyikan, soal tidak tertutup apa pun */
+#skd-exam{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;overflow:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+body.exam-on{overflow:hidden}
+body.exam-on>header,body.exam-on>footer{visibility:hidden}
+#skd-exam .exam-head{flex:0 0 auto;border-radius:0;border-left:0;border-right:0;border-top:0;gap:10px}
+.exam-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#skd-exam .exam-grid{flex:1;min-height:0;width:100%;max-width:1400px;margin:0 auto;padding:16px 20px 20px;align-items:stretch}
+#skd-exam .qcard{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+#skd-exam .navpanel{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#skd-exam .numgrid{flex:1;min-height:0;max-height:none}
+#skd-navtoggle{display:none}
+.exam-scrim{display:none}
+@media (prefers-reduced-motion: reduce){#skd-exam .navpanel{transition:none}}
 .qcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .qbadge{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--sky);color:var(--sea);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
@@ -172,7 +185,7 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
 .ritem h4{margin:0 0 8px;font-size:16px;line-height:1.45}
 .ritem .rans{font-size:14px;margin:4px 0}
 .ritem .expl{background:var(--sky);border-radius:10px;padding:12px 14px;font-size:14px;margin-top:10px}
-.modal{position:fixed;inset:0;background:rgba(4,30,44,.6);display:none;place-items:center;z-index:100;padding:20px}
+.modal{position:fixed;inset:0;background:rgba(4,30,44,.6);display:none;place-items:center;z-index:300;padding:20px}
 .modal.open{display:grid}
 .modal-box{background:var(--card);color:var(--text);border-radius:18px;padding:26px;max-width:440px;width:100%}
 .modal-box h3{margin:0 0 10px}
@@ -205,8 +218,13 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
   .grid2,.cards,.pillars,.roles,.achieve,.social-grid{grid-template-columns:1fr}
   .tryout-meta,.scoregrid{grid-template-columns:1fr 1fr}
   .exam-grid{grid-template-columns:1fr}
-  .exam-head{top:118px}
-  .numgrid{max-height:240px}
+  #skd-exam .exam-grid{padding:12px 12px 16px}
+  #skd-exam .exam-head{padding:10px 14px}
+  #skd-exam .timer{font-size:19px}
+  #skd-navtoggle{display:inline-flex}
+  #skd-exam .navpanel{position:absolute;top:0;right:0;bottom:0;width:min(320px,88vw);z-index:6;border-radius:0;border-top:0;border-bottom:0;border-right:0;transform:translateX(106%);transition:transform .25s ease;box-shadow:-12px 0 32px rgba(4,30,44,.28)}
+  #skd-exam.nav-open .navpanel{transform:none}
+  #skd-exam.nav-open .exam-scrim{display:block;position:absolute;inset:0;background:rgba(4,30,44,.45);z-index:5}
   .hero-inner{padding:44px 0 40px}
   .facts{grid-template-columns:1fr 1fr}
   section{padding:40px 0}
@@ -351,10 +369,10 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
         </div>
         <h3 style="margin:26px 0 8px;font-size:20px">Petunjuk pengerjaan</h3>
         <ul style="margin:0;padding-left:20px;color:var(--muted);display:grid;gap:6px">
-          <li>Klik <strong>Mulai Tryout</strong> — timer 100 menit langsung berjalan dan soal ditampilkan satu per satu.</li>
+          <li>Klik <strong>Mulai Tryout</strong> — halaman masuk <strong>mode ujian layar penuh</strong>: header dan menu website disembunyikan supaya soal dan timer tidak tertutup apa pun, dan timer 100 menit langsung berjalan. Soal ditampilkan satu per satu.</li>
           <li>Pilih satu jawaban untuk setiap soal. Gunakan tombol <strong>Sebelumnya / Berikutnya</strong> atau klik nomor soal di panel navigasi untuk berpindah.</li>
           <li>Belum yakin? Klik <strong>🚩 Tandai Ragu-ragu</strong> — nomor soal berubah warna kuning agar mudah ditemukan lagi.</li>
-          <li>Panel navigasi menunjukkan status tiap soal: sudah dijawab (biru), ragu-ragu (kuning), atau belum dijawab.</li>
+          <li>Panel navigasi menunjukkan status tiap soal: sudah dijawab (biru), ragu-ragu (kuning), atau belum dijawab. Di HP, panel nomor soal dibuka lewat tombol <strong>☰ Nomor Soal</strong> di bilah atas. Keluar dari layar penuh (misalnya dengan tombol Esc) tidak menghapus jawaban dan tidak menghentikan timer — ujian tetap berjalan.</li>
           <li>Untuk soal TKP tidak ada jawaban yang benar-benar salah — setiap pilihan punya nilai 1 sampai 5, pilih yang paling tepat menurutmu.</li>
           <li>Klik <strong>Selesai &amp; Lihat Hasil</strong> bila sudah selesai (akan ada konfirmasi). Jika waktu habis, jawaban otomatis dikumpulkan.</li>
           <li>Di halaman hasil kamu bisa melihat skor per subtes, perbandingan dengan nilai ambang batas, dan pembahasan semua soal.</li>
@@ -373,10 +391,15 @@ footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px soli
         <div class="exam-head">
           <span>⏱️ Sisa waktu: <span class="timer" id="skd-timer">100:00</span></span>
           <span id="skd-progress" style="font-weight:700;font-size:14px">Terjawab 0 dari 110</span>
-          <button type="button" class="btn btn-primary" id="skd-finish-top" style="min-height:42px;padding:9px 16px">Selesai &amp; Lihat Hasil</button>
+          <span class="exam-actions">
+            <button type="button" class="btn btn-ghost" id="skd-navtoggle" style="min-height:42px;padding:9px 14px" aria-expanded="false">☰ Nomor Soal</button>
+            <button type="button" class="btn btn-ghost" id="skd-fs" style="min-height:42px;padding:9px 14px">⛶ Layar Penuh</button>
+            <button type="button" class="btn btn-primary" id="skd-finish-top" style="min-height:42px;padding:9px 16px">Selesai &amp; Lihat Hasil</button>
+          </span>
         </div>
+        <div class="exam-scrim" id="skd-scrim" aria-hidden="true"></div>
         <div class="exam-grid">
-          <div class="qcard">
+          <div class="qcard" id="skd-qcard">
             <div class="qmeta"><span class="qbadge" id="skd-subtes">TWK</span><span class="qbadge" id="skd-qnum">Soal 1 dari 110</span><span class="qbadge" id="skd-topic"></span></div>
             <p class="qtext" id="skd-qtext"></p>
             <div class="opts" id="skd-opts" role="group" aria-label="Pilihan jawaban"></div>
@@ -1168,7 +1191,7 @@ document.querySelectorAll('.chip').forEach(function(btn){
 "use strict";
 var QUOTA={TWK:30,TIU:35,TKP:45};
 var PG={TWK:65,TIU:80,TKP:166};
-var exam=[],answers=[],flags=[],cur=0,timerId=null,remain=0,lastIds={TWK:[],TIU:[],TKP:[]};
+var exam=[],answers=[],flags=[],cur=0,timerId=null,remain=0,lastIds={TWK:[],TIU:[],TKP:[]},lastCur=-1;
 function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function pickQuestions(){
   var banks={TWK:BANK_TWK,TIU:BANK_TIU,TKP:BANK_TKP},out=[],lastUsed={};
@@ -1191,25 +1214,47 @@ function pickQuestions(){
 }
 function fmt(s){var m=Math.floor(s/60),d=s%60;return (m<10?"0":"")+m+":"+(d<10?"0":"")+d;}
 function el(id){return document.getElementById(id);}
+function enterExamMode(){
+  document.body.classList.add("exam-on");
+  el("skd-exam").classList.remove("nav-open");
+  el("skd-navtoggle").setAttribute("aria-expanded","false");
+  var d=document.documentElement;
+  try{
+    if(d.requestFullscreen){var p=d.requestFullscreen();if(p&&p.catch)p.catch(function(){});}
+    else if(d.webkitRequestFullscreen){d.webkitRequestFullscreen();}
+  }catch(e){/* fullscreen ditolak: tampilan fixed memenuhi viewport tetap aktif */}
+  updateFsBtn();
+}
+function exitExamMode(){
+  document.body.classList.remove("exam-on");
+  el("skd-exam").classList.remove("nav-open");
+  try{
+    if(document.fullscreenElement&&document.exitFullscreen){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}
+    else if(document.webkitFullscreenElement&&document.webkitExitFullscreen){document.webkitExitFullscreen();}
+  }catch(e){}
+}
+function fsActive(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function updateFsBtn(){el("skd-fs").textContent=fsActive()?"⛶ Keluar Layar Penuh":"⛶ Layar Penuh";}
 function startExam(){
-  exam=pickQuestions();answers=exam.map(function(){return -1;});flags=exam.map(function(){return false;});cur=0;remain=100*60;
+  exam=pickQuestions();answers=exam.map(function(){return -1;});flags=exam.map(function(){return false;});cur=0;lastCur=-1;remain=100*60;
   el("skd-intro").hidden=true;el("skd-result").hidden=true;el("skd-exam").hidden=false;
   buildGrid();renderQ();tick();
   if(timerId)clearInterval(timerId);
   timerId=setInterval(function(){remain--;if(remain<=0){remain=0;tick();finishExam(true);return;}tick();},1000);
-  el("tryout").scrollIntoView({behavior:"smooth"});
+  enterExamMode();
 }
 function tick(){var t=el("skd-timer");t.textContent=fmt(remain);t.classList.toggle("low",remain<=300);}
 function buildGrid(){
   var g=el("skd-numgrid");g.innerHTML="";
   exam.forEach(function(q,i){
     var b=document.createElement("button");b.type="button";b.textContent=(i+1);b.setAttribute("aria-label","Ke soal nomor "+(i+1)+" ("+q.sub+")");
-    b.addEventListener("click",function(){cur=i;renderQ();});
+    b.addEventListener("click",function(){cur=i;el("skd-exam").classList.remove("nav-open");el("skd-navtoggle").setAttribute("aria-expanded","false");renderQ();});
     g.appendChild(b);
   });
 }
 function renderQ(){
   var q=exam[cur];
+  if(cur!==lastCur){lastCur=cur;var qc=el("skd-qcard");if(qc)qc.scrollTop=0;}
   el("skd-subtes").textContent=q.sub;
   el("skd-qnum").textContent="Soal "+(cur+1)+" dari "+exam.length;
   el("skd-topic").textContent=q.topic;
@@ -1241,6 +1286,7 @@ function finishExam(auto){
   if(timerId){clearInterval(timerId);timerId=null;}
   el("skd-modal").classList.remove("open");
   el("skd-exam").hidden=true;
+  exitExamMode();
   var scores={TWK:0,TIU:0,TKP:0};
   exam.forEach(function(q,i){if(answers[i]>=0)scores[q.sub]+=q.opts[answers[i]].w;});
   var total=scores.TWK+scores.TIU+scores.TKP;
@@ -1280,6 +1326,32 @@ el("skd-finish").addEventListener("click",askFinish);
 el("skd-finish-top").addEventListener("click",askFinish);
 el("skd-modal-cancel").addEventListener("click",function(){el("skd-modal").classList.remove("open");});
 el("skd-modal-ok").addEventListener("click",function(){finishExam(false);});
+el("skd-fs").addEventListener("click",function(){
+  if(fsActive()){exitFsOnly();}
+  else{
+    var d=document.documentElement;
+    try{
+      if(d.requestFullscreen){var p=d.requestFullscreen();if(p&&p.catch)p.catch(function(){});}
+      else if(d.webkitRequestFullscreen){d.webkitRequestFullscreen();}
+    }catch(e){}
+  }
+});
+function exitFsOnly(){
+  try{
+    if(document.exitFullscreen){var p=document.exitFullscreen();if(p&&p.catch)p.catch(function(){});}
+    else if(document.webkitExitFullscreen){document.webkitExitFullscreen();}
+  }catch(e){}
+}
+document.addEventListener("fullscreenchange",updateFsBtn);
+document.addEventListener("webkitfullscreenchange",updateFsBtn);
+el("skd-navtoggle").addEventListener("click",function(){
+  var ex=el("skd-exam"),open=ex.classList.toggle("nav-open");
+  el("skd-navtoggle").setAttribute("aria-expanded",open?"true":"false");
+});
+el("skd-scrim").addEventListener("click",function(){
+  el("skd-exam").classList.remove("nav-open");
+  el("skd-navtoggle").setAttribute("aria-expanded","false");
+});
 })();
 </script>
 <script>
